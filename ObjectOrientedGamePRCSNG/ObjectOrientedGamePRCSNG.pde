@@ -3,17 +3,45 @@ Soldier[] soldiers = new Soldier[5];
 boolean startGame = false;
 int placeableSoldiers = 5;
 PVector[] soldierPos = new PVector[5];
+int roundedMouseX;
+int roundedMouseY;
 
 void setup() {
   size(600, 400);
   background(250);
   for (int i=0; i<5; i++) {
-    soldiers[i] = new Soldier(mouseX,mouseY,1);
+    soldiers[i] = new Soldier(1000, 1000, round(random(1, 3)));
   }
 }
 
 void draw() {
+  background(250);
   for (int i=0; i<5; i++) {
     println(soldiers[i].position);
+    roundedMouseX = 50*round((mouseX/50));
+    roundedMouseY = 50*round((mouseY/50));
+    soldiers[i].body();
+    if (placeableSoldiers >= 1 ) {
+      soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
+    }
+  }
+}
+
+void mousePressed() {
+  if (startGame == false) {
+    if (placeableSoldiers >= 1 ) {
+      soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
+    }
+  }
+}
+void mouseReleased() {
+  if (startGame == false) {
+    if (placeableSoldiers >= 1 ) {
+      soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
+    }
+    placeableSoldiers = placeableSoldiers - 1;
+    if (placeableSoldiers < 0) {
+      startGame = true;
+    }
   }
 }

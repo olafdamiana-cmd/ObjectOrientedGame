@@ -22,7 +22,7 @@ class Soldier {
   }
 
   void body() {
-    fill(type * 50, 200, 200);
+    fill(type * 50, 250 - type*50, 200);
     ellipse(position.x, position.y, 50,50);
   }
 }
