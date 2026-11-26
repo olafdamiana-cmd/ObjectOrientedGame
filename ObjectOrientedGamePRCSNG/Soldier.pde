@@ -21,7 +21,7 @@ class Soldier {
     }
   }
 
-  void draw() {
+  void body() {
     fill(type * 50, 200, 200);
     ellipse(position.x, position.y, 50,50);
   }
