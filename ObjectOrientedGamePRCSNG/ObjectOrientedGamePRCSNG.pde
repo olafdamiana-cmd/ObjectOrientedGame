@@ -1,5 +1,5 @@
 //code goes here. OBJECT ORIENTED GAME!!!!! WOHOOOO
-array 
+Soldier[] soldiers = new Soldier[5];
 
 void setup(){
   size(600,400);
