@@ -24,7 +24,6 @@ class Soldier {
   }
 
   void body() {
-
     rectMode(CORNERS);
     if (type == 1) {
       fill(180, 180, 216);
@@ -46,5 +45,9 @@ class Soldier {
       fill(type * 50, 250 - type*50, 200);
       ellipse(position.x, position.y, 50, 50);
     }
+  }
+
+  void setType(int mType) {
+    type = mType;
   }
 }
