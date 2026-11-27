@@ -6,7 +6,6 @@ class Soldier {
   PVector position;
   PVector velocity;
   PVector acceleration;
-  //fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
   Soldier(int mX, int mY, int mType) {
     position = new PVector(mX, mY);
     type = mType;
