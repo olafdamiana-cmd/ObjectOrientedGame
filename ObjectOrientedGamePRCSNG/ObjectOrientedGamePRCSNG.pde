@@ -10,7 +10,7 @@ void setup() {
   size(600, 400);
   background(250);
   for (int i=0; i<5; i++) {
-    soldiers[i] = new Soldier(1000, 1000, round(random(1, 3)));
+    soldiers[i] = new Soldier(1000, 1000, round(random(1, 1)));
   }
 }
 
@@ -18,8 +18,8 @@ void draw() {
   background(250);
   for (int i=0; i<5; i++) {
     println(soldiers[i].position);
-    roundedMouseX = 50*round((mouseX/50));
-    roundedMouseY = 50*round((mouseY/50));
+    roundedMouseX = 50*round(((mouseX+25)/50));
+    roundedMouseY = 50*round(((mouseY+25)/50));
     soldiers[i].body();
     if (placeableSoldiers >= 1 ) {
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
