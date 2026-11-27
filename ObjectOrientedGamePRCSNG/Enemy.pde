@@ -6,6 +6,7 @@ class Enemy {
   PVector position;
   PVector velocity;
   PVector acceleration;
+  PVector nearestSoldier;
   Enemy(int mX, int mY, int mType) {
     position = new PVector(mX, mY);
     type = mType;

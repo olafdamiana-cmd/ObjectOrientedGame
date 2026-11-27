@@ -6,6 +6,7 @@ class Soldier {
   PVector position;
   PVector velocity;
   PVector acceleration;
+  PVector nearestEnemy;
   Soldier(int mX, int mY, int mType) {
     position = new PVector(mX, mY);
     type = mType;
@@ -19,6 +20,7 @@ class Soldier {
       acceleration = new PVector(100, 100);
       health = 3;
       boolean toggleDir = true;
+      nearestEnemy = new PVector(1000,1000);
     }
   }
 
@@ -48,5 +50,11 @@ class Soldier {
 
   void setType(int mType) {
     type = mType;
+  }
+  void locateNearest(PVector enemyPos) {
+    if (dist(position.x,position.y, enemyPos.x,enemyPos.y) < dist(position.x,position.y, nearestEnemy.x, nearestEnemy.y)){
+      nearestEnemy.set(enemyPos.x,enemyPos.y);
+      println(nearestEnemy);
+    
   }
 }

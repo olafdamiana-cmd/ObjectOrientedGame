@@ -29,9 +29,10 @@ void draw() {
     }
   }
   for (int i=0; i<5; i++) {
-    println(enemies[i].position);
+    //println(enemies[i].position);
     enemies[i].body();
   }
+  findNearestEnemies();
 }
 
 
@@ -57,5 +58,12 @@ void keyPressed() {
   selectedSoldier = selectedSoldier + 1;
   if (selectedSoldier == 4) {
     selectedSoldier = 1;
+  }
+}
+void findNearestEnemies() {
+  for (int i=0; i<5; i++) {
+    for (int a=0; i<5; i++) {
+      soldiers[i].locateNearest(enemies[a].position);
+    }
   }
 }
