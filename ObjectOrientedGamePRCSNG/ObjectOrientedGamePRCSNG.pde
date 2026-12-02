@@ -62,8 +62,6 @@ void keyPressed() {
 }
 void findNearestEnemies() {
   for (int i=0; i<5; i++) {
-    for (int a=0; i<5; i++) {
-      soldiers[i].locateNearest(enemies[a].position);
-    }
+    soldiers[i].locateNearest();
   }
 }

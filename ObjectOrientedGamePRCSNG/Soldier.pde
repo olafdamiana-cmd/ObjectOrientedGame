@@ -20,13 +20,14 @@ class Soldier {
       acceleration = new PVector(100, 100);
       health = 3;
       boolean toggleDir = true;
-      nearestEnemy = new PVector(1000,1000);
+      nearestEnemy = new PVector(1000, 1000);
     }
   }
 
   void body() {
     rectMode(CORNERS);
     if (type == 1) {
+      //draw the body for stone soldier
       fill(180, 180, 216);
       noStroke();
       rect(position.x-30, position.y+10, position.x-10, position.y-10);
@@ -43,18 +44,24 @@ class Soldier {
       arc(position.x-20, position.y-animShot, 40, 80, PI, 3 * PI/2);
       arc(position.x, position.y-50, 30, 20, PI, 2*PI);
     } else {
+      //placeholders for other types
       fill(type * 50, 250 - type*50, 200);
       ellipse(position.x, position.y, 50, 50);
     }
   }
 
   void setType(int mType) {
-    type = mType;
+    type = mType; // 1 is rock, 2 is paper, 3 is scissors
   }
-  void locateNearest(PVector enemyPos) {
-    if (dist(position.x,position.y, enemyPos.x,enemyPos.y) < dist(position.x,position.y, nearestEnemy.x, nearestEnemy.y)){
-      nearestEnemy.set(enemyPos.x,enemyPos.y);
-      println(nearestEnemy);
-    
+  void locateNearest() {
+    nearestEnemy = new PVector(enemies[0].position.x, enemies[0].position.y);
+    for (int i = 0; i < enemies.length; i++) {
+      float distToTest = dist(position.x, position.y, enemies[i].position.x, enemies[i].position.y);
+      float distToNearest = dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y);
+      if (distToTest < distToNearest){
+        nearestEnemy.set(enemies[i].position.x, enemies[i].position.y);
+      }
+    }
+    line(position.x,position.y, nearestEnemy.x,nearestEnemy.y);
   }
 }
