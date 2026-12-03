@@ -40,7 +40,7 @@ void draw() {
       animShot = 0;
     }
   }
-  println(str(animShot) + ", " + str(animState));
+  //println(str(animShot) + ", " + str(animState));
 
   for (int i=0; i<5; i++) {
     //println(enemies[i].position);

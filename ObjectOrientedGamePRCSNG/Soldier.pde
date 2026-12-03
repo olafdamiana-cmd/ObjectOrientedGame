@@ -8,48 +8,47 @@ class Soldier {
   PVector nearestEnemy;
   int moveModx;
   int moveMody;
+  boolean toggleDir = false;
 
   Soldier(int mX, int mY, int mType) {
     position = new PVector(mX, mY);
+    acceleration = new PVector(50, 50);
     type = mType;
-    if (type == 1) {
-      acceleration = new PVector(50, 50);
-      health = 6;
-    } else if (type == 2) {
-      acceleration = new PVector(0, 50);
-      health = 2;
-    } else if (type == 3) {
-      acceleration = new PVector(100, 100);
-      health = 3;
-      boolean toggleDir = true;
-      nearestEnemy = new PVector(1000, 1000);
-    }
+    toggleDir = false;
   }
+
 
   void body() {
     rectMode(CORNERS);
-    float tX = position.x + (moveModx * animShot);
-    float tY = position.y + (moveMody * animShot);
+    //batch of movement checks that need to be done before drawing
+    float tX = position.x + (moveModx * animShot * (acceleration.x * 0.01));
+    float tY = position.y + (moveMody * animShot * (acceleration.y * 0.01));
+    println(str(acceleration.x) + ", " + str(acceleration.y));
     if ((animShot) == 100) {
       position.set(tX, tY);
+      if (toggleDir == true) {
+        float tempAcceleration = acceleration.x;
+        acceleration.x = acceleration.y;
+        acceleration.y = tempAcceleration;
+      }
     }
     if (type == 1) {
       //draw the body for stone soldier
       fill(180, 180, 216);
       noStroke();
-      rect(position.x-30, position.y+10, position.x-10, position.y-10);
-      rect(position.x+30, position.y+10, position.x+10, position.y-10);
+      rect(tX-30, tY+10, tX-10, tY-10);
+      rect(tX+30, tY+10, tX+10, tY-10);
       fill(252, 238, 76);
       stroke(255, 215, 67);
-      ellipse(position.x-6, position.y-45, 8, 9);
-      ellipse(position.x+6, position.y-45, 8, 9);
+      ellipse(tX-6, tY-45, 8, 9);
+      ellipse(tX+6, tY-45, 8, 9);
       noStroke();
       fill(155, 155, 170);
-      rect(position.x-20, position.y-40-animShot, 20+position.x, 0+position.y-animShot);
+      rect(tX-20, tY-40-animShot, 20+tX, 0+tY-animShot);
       stroke(74, 74, 106);
-      arc(position.x+20, position.y-animShot, 40, 80, 3 * PI/2, 2 * PI);
-      arc(position.x-20, position.y-animShot, 40, 80, PI, 3 * PI/2);
-      arc(position.x, position.y-50, 30, 20, PI, 2*PI);
+      arc(tX+20, tY-animShot, 40, 80, 3 * PI/2, 2 * PI);
+      arc(tX-20, tY-animShot, 40, 80, PI, 3 * PI/2);
+      arc(tX, tY-50, 30, 20, PI, 2*PI);
     } else {
       //placeholders for other types
       fill(type * 50, 250 - type*50, 200);
@@ -58,8 +57,22 @@ class Soldier {
   }
 
   void setType(int mType) {
-    type = mType; // 1 is rock, 2 is paper, 3 is scissors
+    type = mType; //1 is rock, 2 is paper, 3 is scissors
+    if (type == 1) {
+      acceleration.set(50, 50);
+      health = 6;
+      toggleDir = false;
+    } else if (type == 2) {
+      acceleration.set(0, 50);
+      health = 2;
+      toggleDir = false;
+    } else if (type == 3) {
+      acceleration.set(100, 50);
+      health = 3;
+      toggleDir = true;
+    }
   }
+
   void locateNearest() {
     //saves the distance to the first enemy in the enemy list
     nearestEnemy = new PVector(enemies[0].position.x, enemies[0].position.y);
@@ -75,22 +88,31 @@ class Soldier {
   }
 
   void movement() {
-
-    if (type > -1     ) {
-      if (position.x < nearestEnemy.x) {
-        moveModx = 1;
-      } else if (position.x > nearestEnemy.x) {
-        moveModx = -1;
-      } else {
+    //movement checks that happen after moving, to determine which way to move next
+    if (position.x < nearestEnemy.x) {
+      moveModx = 1;
+    } else if (position.x > nearestEnemy.x) {
+      moveModx = -1;
+    } else {
+      if (type!= 3) {
         moveModx = 0;
       }
-      if (position.y < nearestEnemy.y) {
-        moveMody = 1;
-      } else if (position.y > nearestEnemy.y) {
-        moveMody = -1;
-      } else {
+    }
+    if (position.y < nearestEnemy.y) {
+      moveMody = 1;
+    } else if (position.y > nearestEnemy.y) {
+      moveMody = -1;
+    } else {
+      if (type!= 3) {
         moveMody = 0;
       }
+    }
+    if (type == 2 && (dist(position.x,position.y,nearestEnemy.x,nearestEnemy.y) < 60)){
+      moveMody = moveMody * -1;
+    }
+    if (type == 1 && (dist(position.x,position.y,nearestEnemy.x,nearestEnemy.y) < 60)){
+      moveMody = 0;
+      moveModx = 0;
     }
   }
 }
