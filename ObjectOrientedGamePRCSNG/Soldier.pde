@@ -2,14 +2,13 @@ class Soldier {
 
   int health;
   int type;
-  int animShot;
   PVector position;
   PVector velocity;
   PVector acceleration;
   PVector nearestEnemy;
   int moveModx;
   int moveMody;
-  
+
   Soldier(int mX, int mY, int mType) {
     position = new PVector(mX, mY);
     type = mType;
@@ -29,9 +28,12 @@ class Soldier {
 
   void body() {
     rectMode(CORNERS);
+    float tX = position.x + (moveModx * animShot);
+    float tY = position.y + (moveMody * animShot);
+    if ((animShot) == 100) {
+      position.set(tX, tY);
+    }
     if (type == 1) {
-      float tX = position.x + (moveModx * animShot);
-      float tY = position.y + (moveMody * animShot);
       //draw the body for stone soldier
       fill(180, 180, 216);
       noStroke();
@@ -51,7 +53,7 @@ class Soldier {
     } else {
       //placeholders for other types
       fill(type * 50, 250 - type*50, 200);
-      ellipse(position.x, position.y, 50, 50);
+      ellipse(tX, tY, 50, 50);
     }
   }
 
@@ -65,19 +67,29 @@ class Soldier {
       //tests the distance to every enemy. if closer than previous saved position, replace it
       float distToTest = dist(position.x, position.y, enemies[i].position.x, enemies[i].position.y);
       float distToNearest = dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y);
-      if (distToTest < distToNearest){
+      if (distToTest < distToNearest) {
         nearestEnemy.set(enemies[i].position.x, enemies[i].position.y);
       }
     }
-    line(position.x,position.y, nearestEnemy.x,nearestEnemy.y);
+    line(position.x, position.y, nearestEnemy.x, nearestEnemy.y);
   }
-  
-  void movement(){
-    if (type == 1){
+
+  void movement() {
+
+    if (type > -1     ) {
       if (position.x < nearestEnemy.x) {
-        
+        moveModx = 1;
       } else if (position.x > nearestEnemy.x) {
-        
+        moveModx = -1;
+      } else {
+        moveModx = 0;
+      }
+      if (position.y < nearestEnemy.y) {
+        moveMody = 1;
+      } else if (position.y > nearestEnemy.y) {
+        moveMody = -1;
+      } else {
+        moveMody = 0;
       }
     }
   }

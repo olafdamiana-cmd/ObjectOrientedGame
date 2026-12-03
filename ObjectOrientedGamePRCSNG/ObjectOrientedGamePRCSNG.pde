@@ -35,7 +35,7 @@ void draw() {
   }
   if (placeableSoldiers <= 0) {
     animShot = animShot + 1;
-    if (animShot == 100) {
+    if (animShot > 100) {
       animState = 1 - animState;
       animShot = 0;
     }
@@ -45,8 +45,9 @@ void draw() {
   for (int i=0; i<5; i++) {
     //println(enemies[i].position);
     enemies[i].body();
+    soldiers[i].locateNearest();
+    soldiers[i].movement();
   }
-  findNearestEnemies();
 }
 
 
@@ -72,10 +73,5 @@ void keyPressed() {
   selectedSoldier = selectedSoldier + 1;
   if (selectedSoldier == 4) {
     selectedSoldier = 1;
-  }
-}
-void findNearestEnemies() {
-  for (int i=0; i<5; i++) {
-    soldiers[i].locateNearest();
   }
 }
