@@ -20,17 +20,24 @@ class Soldier {
 
   void body() {
     rectMode(CORNERS);
-    //batch of movement checks that need to be done before drawing
-    float tX = position.x + (moveModx * animShot * (acceleration.x * 0.01));
-    float tY = position.y + (moveMody * animShot * (acceleration.y * 0.01));
-    println(str(acceleration.x) + ", " + str(acceleration.y));
-    if ((animShot) == 100) {
-      position.set(tX, tY);
-      if (toggleDir == true) {
-        float tempAcceleration = acceleration.x;
-        acceleration.x = acceleration.y;
-        acceleration.y = tempAcceleration;
+    float tX = position.x;
+    float tY = position.x;
+    if (animState == 1) {
+      tX = position.x + (moveModx * animShot * (acceleration.x * 0.01));
+      tY = position.y + (moveMody * animShot * (acceleration.y * 0.01));
+      //batch of movement checks that need to be done before drawing in movement state
+      println(str(acceleration.x) + ", " + str(acceleration.y));
+      if ((animShot) == 100) {
+        position.set(tX, tY);
+        if (toggleDir == true) {
+          float tempAcceleration = acceleration.x;
+          acceleration.x = acceleration.y;
+          acceleration.y = tempAcceleration;
+        }
       }
+    } else if (animState == 0) { //!!!!!!!!!!!!!!!!!!!!! Animation logic goes here!!!!
+      tX = position.x;
+      tY = position.y;
     }
     if (type == 1) {
       //draw the body for stone soldier
@@ -107,10 +114,10 @@ class Soldier {
         moveMody = 0;
       }
     }
-    if (type == 2 && (dist(position.x,position.y,nearestEnemy.x,nearestEnemy.y) < 60)){
+    if (type == 2 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 60)) {
       moveMody = moveMody * -1;
     }
-    if (type == 1 && (dist(position.x,position.y,nearestEnemy.x,nearestEnemy.y) < 60)){
+    if (type == 1 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 60)) {
       moveMody = 0;
       moveModx = 0;
     }

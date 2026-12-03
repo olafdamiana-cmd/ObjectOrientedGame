@@ -37,7 +37,7 @@ void draw() {
     animShot = animShot + 1;
     if (animShot > 100) {
       animState = 1 - animState;
-      animShot = 0;
+      animShot = 0; // animstate 1 = moving, animstate 0 = attacking
     }
   }
   //println(str(animShot) + ", " + str(animState));
