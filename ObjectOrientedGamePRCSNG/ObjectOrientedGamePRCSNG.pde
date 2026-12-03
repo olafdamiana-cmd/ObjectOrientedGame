@@ -8,6 +8,11 @@ int selectedSoldier = 1;
 int roundedMouseX;
 int roundedMouseY;
 
+//animShot is frameCount % 100, with extra steps
+int animShot = 0;
+// animstate 0 is movement, animstate 1 is attacking. Swaps everytime animShot is 100.
+int animState = 0;
+
 void setup() {
   size(1000, 600);
   background(250);
@@ -28,6 +33,15 @@ void draw() {
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
     }
   }
+  if (placeableSoldiers <= 0) {
+    animShot = animShot + 1;
+    if (animShot == 100) {
+      animState = 1 - animState;
+      animShot = 0;
+    }
+  }
+  println(str(animShot) + ", " + str(animState));
+
   for (int i=0; i<5; i++) {
     //println(enemies[i].position);
     enemies[i].body();
