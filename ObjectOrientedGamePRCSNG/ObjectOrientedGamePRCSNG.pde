@@ -33,6 +33,7 @@ void draw() {
     roundedMouseX = 50*round(((mouseX+25)/50));
     roundedMouseY = 50*round(((mouseY+25)/50));
     soldiers[i].body();
+    enemies[i].body();
     if (placeableSoldiers >= 1 ) {
       soldiers[placeableSoldiers-1].setType(selectedSoldier);
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
@@ -50,15 +51,20 @@ void draw() {
 
   for (int i=0; i<5; i++) {
     enemies[i].body();
+    enemies[i].locateNearest();
+    //enemies[i].movement();
+    soldiers[i].body();
     soldiers[i].locateNearest();
     soldiers[i].movement();
     if (animShot == 95 && animState == 0) {
       //create attack locations for both sides !!!!!(NEEDS ENEMIES)
       soldiers[i].attack();
+      enemies[i].attack();
       // } else if (animShot > 95 && animShot < 100 && animState == 0) {
     } else if (animShot == 100 && animState == 0) {
       //check if either side has taken damage from any attacks this turn !!!!NEEDS ENEMIES
       soldiers[i].damage();
+      enemies[i].damage();
     }
   }
   //create the visuals of attacking

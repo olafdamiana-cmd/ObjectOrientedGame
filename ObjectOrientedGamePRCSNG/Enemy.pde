@@ -16,6 +16,7 @@ class Enemy {
     acceleration = new PVector(50, 50);
     type = mType;
     toggleDir = false;
+    setType(mType);
   }
 
 
@@ -60,7 +61,7 @@ class Enemy {
         ellipse(tX-6, tY-25, 8, 9);
         ellipse(tX+6, tY-25, 8, 9);
         noStroke();
-        fill(155, 155, 170);
+        fill(220, 155, 170);
         rect(tX-20, tY-20-animation, 20+tX, 20+tY-animation);
         stroke(74, 74, 106);
         arc(tX+20, 20+tY-animation, 40, 80, 3 * PI/2, 2 * PI);
@@ -68,7 +69,7 @@ class Enemy {
         arc(tX, tY-30, 30, 20, PI, 2*PI);
       } else if (type == 2) {
         //draw body for paper archer
-        fill(250);
+        fill(250,230,230);
         stroke(0);
         quad(tX-10, tY+20, tX, tY-18, tX+10, tY-18, tX+20, tY+20);
         triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
@@ -91,7 +92,7 @@ class Enemy {
         ellipse(tX-10, tY-15, 20, 30);
         ellipse(tX+10, tY-15, 20, 30);
         rect(tX-10, tY-15, tX+10, tY);
-        fill(245);
+        fill(245, 230,230);
         stroke(172, 196, 198);
         quad(tX-10, tY, tX+10, tY, tX+20-animation, tY+40, tX+15-animation, tY+40);
         quad(tX-10, tY, tX+10, tY, tX-15+animation, tY+40, tX-20+animation, tY+40);
