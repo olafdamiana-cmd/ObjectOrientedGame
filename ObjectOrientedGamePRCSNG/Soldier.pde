@@ -16,7 +16,6 @@ class Soldier {
     acceleration = new PVector(50, 50);
     type = mType;
     toggleDir = false;
-
   }
 
 
@@ -29,7 +28,7 @@ class Soldier {
       tX = position.x + (moveModx * animShot * (acceleration.x * 0.01));
       tY = position.y + (moveMody * animShot * (acceleration.y * 0.01));
       //batch of movement checks that need to be done before drawing in movement state
-      println(str(acceleration.x) + ", " + str(acceleration.y));
+      //println(str(acceleration.x) + ", " + str(acceleration.y));
       if ((animShot) == 100) {
         position.set(tX, tY);
         if (toggleDir == true) {
@@ -41,8 +40,10 @@ class Soldier {
     } else if (animState == 0) { //!!!!!!!!!!!!!!!!!!!!! Animation logic goes here!!!!
       tX = position.x;
       tY = position.y;
-      if (type == 1){
+      if (type == 1) {
         animation = (2 * (10-abs((animShot/10) - 5)))-10 ;
+      } else if (type == 2) {
+        animation = (animShot / 2);
       }
     }
     if (type == 1) {
@@ -62,12 +63,34 @@ class Soldier {
       arc(tX+20, tY-animation, 40, 80, 3 * PI/2, 2 * PI);
       arc(tX-20, tY-animation, 40, 80, PI, 3 * PI/2);
       arc(tX, tY-50, 30, 20, PI, 2*PI);
+    } else if (type == 2) {
+      //draw body for paper archer
+      fill(250);
+      stroke(0);
+      triangle(tX-10, tY+20, tX+5, tY-20, tX+20, tY+20);
+      triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
+      triangle(tX+8, tY+22, tX+18, tY+22, tX+12, tY+35);
+      triangle(tX-2, tY-34, tX+20, tY-20, tX-5, tY-25);
+      triangle(tX-10, tY-30, tX+20, tY-20, tX-10, tY-20);
+      //paper archers bow
+      triangle(tX+40, tY, tX+30-animation/5, tY-40, tX+25-animation/5, tY-30);
+      triangle(tX+40, tY, tX+30-animation/5, tY+40, tX+25-animation/5, tY+30);
+      line(tX+25-animation/5, tY-30, tX+25-animation,tY);
+      line(tX+25-animation/5, tY+30, tX+25-animation,tY);
+      if (animShot == 100 && animState == 0) {
+        triangle(tX+60,tY-5, tX+60,tY+5, tX+110,tY);
+      } else {
+        triangle(tX+25-animation,tY-animation/10, tX+25-animation,tY+animation/10, tX+55-animation/5, tY);
+      }
     } else {
       //placeholders for other types
       fill(type * 50, 250 - type*50, 200);
       ellipse(tX, tY, 50, 50);
     }
   }
+
+
+
 
   void setType(int mType) {
     type = mType; //1 is rock, 2 is paper, 3 is scissors
@@ -85,6 +108,7 @@ class Soldier {
       toggleDir = true;
     }
   }
+
 
   void locateNearest() {
     //saves the distance to the first enemy in the enemy list

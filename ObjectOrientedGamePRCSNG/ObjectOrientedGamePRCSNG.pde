@@ -23,7 +23,7 @@ void setup() {
 }
 
 void draw() {
-  background(250);
+  background(230);
   for (int i=0; i<5; i++) {
     roundedMouseX = 50*round(((mouseX+25)/50));
     roundedMouseY = 50*round(((mouseY+25)/50));
@@ -40,7 +40,7 @@ void draw() {
       animShot = 0; // animstate 1 = moving, animstate 0 = attacking
     }
   }
-  //println(str(animShot) + ", " + str(animState));
+  println(str(animShot) + ", " + str(animState));
 
   for (int i=0; i<5; i++) {
     //println(enemies[i].position);
