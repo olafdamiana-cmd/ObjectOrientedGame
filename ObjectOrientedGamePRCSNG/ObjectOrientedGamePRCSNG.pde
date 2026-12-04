@@ -1,12 +1,16 @@
 //code goes here. OBJECT ORIENTED GAME!!!!! WOHOOOO
 Soldier[] soldiers = new Soldier[5];
 Enemy[] enemies = new Enemy[5];
+ArrayList<PVector> soldierAttacks = new ArrayList<PVector>();
+ArrayList<PVector> enemyAttacks = new ArrayList<PVector>();
 boolean startGame = false;
 int placeableSoldiers = 5;
 // PVector[] soldierPos = new PVector[5];, <-- no longer needed
 int selectedSoldier = 1;
 int roundedMouseX;
 int roundedMouseY;
+int soldierCount = 5;
+int enemyCount = 5;
 
 //animShot is frameCount % 100, with extra steps
 int animShot = 0;
@@ -24,6 +28,7 @@ void setup() {
 
 void draw() {
   background(230);
+  //placing soldiers
   for (int i=0; i<5; i++) {
     roundedMouseX = 50*round(((mouseX+25)/50));
     roundedMouseY = 50*round(((mouseY+25)/50));
@@ -33,6 +38,7 @@ void draw() {
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
     }
   }
+  //soldier and enemy AI, during the fight
   if (placeableSoldiers <= 0) {
     animShot = animShot + 1;
     if (animShot > 100) {
@@ -43,11 +49,33 @@ void draw() {
   println(str(animShot) + ", " + str(animState));
 
   for (int i=0; i<5; i++) {
-    //println(enemies[i].position);
     enemies[i].body();
     soldiers[i].locateNearest();
     soldiers[i].movement();
+    if (animShot == 95 && animState == 0) {
+      //create attack locations for both sides !!!!!(NEEDS ENEMIES)
+      soldiers[i].attack();
+    } else if (animShot > 95 && animShot < 100 && animState == 0) {
+      //create the visuals of attacking
+      for (int a = 0; a < enemyAttacks.size(); a++) {
+        damageIndicator(enemyAttacks.get(a).x, enemyAttacks.get(a).y, 1);
+      }
+      for (int a = 0; a < soldierAttacks.size(); a++) {
+        damageIndicator(soldierAttacks.get(a).x, soldierAttacks.get(a).y, 0);
+      }
+    } else if (animShot == 100 && animState == 0) {
+      //check if either side has taken damage from any attacks this turn !!!!NEEDS ENEMIES
+      soldiers[i].damage();
+    }
   }
+  for (int i = 0; i < enemyAttacks.size(); i++) {
+    damageIndicator(enemyAttacks.get(i).x, enemyAttacks.get(i).y, 1);
+  }
+  for (int i = 0; i < soldierAttacks.size(); i++) {
+    damageIndicator(soldierAttacks.get(i).x, soldierAttacks.get(i).y, 0);
+  }
+  enemyAttacks.clear();
+  enemyAttacks.clear();
 }
 
 
@@ -74,4 +102,15 @@ void keyPressed() {
   if (selectedSoldier == 4) {
     selectedSoldier = 1;
   }
+}
+void damageIndicator(float xpos, float ypos, int side) {
+  if (side == 0) {
+    fill(255);
+  } else {
+    fill(255, 108, 113);
+  }
+  noStroke();
+  triangle(xpos-5, ypos-10, xpos, ypos, xpos-5, ypos+5);
+  triangle(xpos, ypos, xpos-5, ypos+5, xpos+25, ypos+10);
+  stroke(0);
 }
