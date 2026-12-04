@@ -44,6 +44,8 @@ class Soldier {
         animation = (2 * (10-abs((animShot/10) - 5)))-10 ;
       } else if (type == 2) {
         animation = (animShot / 2);
+      } else if (type == 3) {
+        animation = ((100-abs(animShot-50))/ (10/3) )-15;
       }
     }
     if (type == 1) {
@@ -67,7 +69,7 @@ class Soldier {
       //draw body for paper archer
       fill(250);
       stroke(0);
-      triangle(tX-10, tY+20, tX+5, tY-20, tX+20, tY+20);
+      quad(tX-10, tY+20, tX, tY-18, tX+10, tY-18, tX+20, tY+20);
       triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
       triangle(tX+8, tY+22, tX+18, tY+22, tX+12, tY+35);
       triangle(tX-2, tY-34, tX+20, tY-20, tX-5, tY-25);
@@ -75,15 +77,37 @@ class Soldier {
       //paper archers bow
       triangle(tX+40, tY, tX+30-animation/5, tY-40, tX+25-animation/5, tY-30);
       triangle(tX+40, tY, tX+30-animation/5, tY+40, tX+25-animation/5, tY+30);
-      line(tX+25-animation/5, tY-30, tX+25-animation,tY);
-      line(tX+25-animation/5, tY+30, tX+25-animation,tY);
+      line(tX+25-animation/5, tY-30, tX+25-animation, tY);
+      line(tX+25-animation/5, tY+30, tX+25-animation, tY);
       if (animShot == 100 && animState == 0) {
-        triangle(tX+60,tY-5, tX+60,tY+5, tX+110,tY);
+        triangle(tX+60, tY-5, tX+60, tY+5, tX+110, tY);
       } else {
-        triangle(tX+25-animation,tY-animation/10, tX+25-animation,tY+animation/10, tX+55-animation/5, tY);
+        triangle(tX+25-animation, tY-animation/10, tX+25-animation, tY+animation/10, tX+55-animation/5, tY);
       }
+    } else if (type == 3) {
+      fill(247, 25, 25);
+      noStroke();
+      ellipse(tX-10, tY-15, 20, 30);
+      ellipse(tX+10, tY-15, 20, 30);
+      rect(tX-10, tY-15, tX+10, tY);
+      fill(245);
+      stroke(172, 196, 198);
+      quad(tX-10, tY, tX+10, tY, tX+20-animation, tY+40, tX+15-animation, tY+40);
+      quad(tX-10, tY, tX+10, tY, tX-15+animation, tY+40, tX-20+animation, tY+40);
+     // if (animShot > 97 && animState == 0) {, this WOULD draw slashes around the scissors, but instead the slashes are going to be damage indicators
+      //  scissorCut(tX-50,tY-50);
+      //  scissorCut(tX+50,tY-50);
+      //  scissorCut(tX-50,tY+50);
+     //   scissorCut(tX+50,tY+50);
+      //}
+      fill(252, 238, 76);
+      stroke(255, 215, 67);
+      quad(tX-15, tY-15, tX-5, tY-10, tX-5, tY-5, tX-15, tY-10);
+      quad(tX+15, tY-15, tX+5, tY-10, tX+5, tY-5, tX+15, tY-10); 
+      stroke(0);
     } else {
-      //placeholders for other types
+      //placeholders in case somehow a 4th type is made(?)
+      noStroke();
       fill(type * 50, 250 - type*50, 200);
       ellipse(tX, tY, 50, 50);
     }
@@ -151,5 +175,12 @@ class Soldier {
       moveMody = 0;
       moveModx = 0;
     }
+  }
+  void scissorCut(float xpos, float ypos){
+    fill(255);
+    noStroke();
+    triangle(xpos-5, ypos-10, xpos,ypos, xpos-5,ypos+5);
+    triangle(xpos,ypos,xpos-5,ypos+5, xpos+25,ypos+10);
+    stroke(0);
   }
 }

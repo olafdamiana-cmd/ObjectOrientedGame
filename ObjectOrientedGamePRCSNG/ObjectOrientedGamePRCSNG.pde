@@ -15,7 +15,7 @@ int animState = 0;
 
 void setup() {
   size(1000, 600);
-  background(250);
+  background(230);
   for (int i=0; i<5; i++) {
     soldiers[i] = new Soldier(1000, 1000, selectedSoldier);
     enemies[i] = new Enemy(50*round(((round(random((width/2), width-40))/50))), 50*round(((round(random(90, height-90))/50))), round(random(1, 3)));
