@@ -9,12 +9,14 @@ class Soldier {
   int moveModx;
   int moveMody;
   boolean toggleDir = false;
+  float animation;
 
   Soldier(int mX, int mY, int mType) {
     position = new PVector(mX, mY);
     acceleration = new PVector(50, 50);
     type = mType;
     toggleDir = false;
+
   }
 
 
@@ -23,6 +25,7 @@ class Soldier {
     float tX = position.x;
     float tY = position.x;
     if (animState == 1) {
+      animation = 0;
       tX = position.x + (moveModx * animShot * (acceleration.x * 0.01));
       tY = position.y + (moveMody * animShot * (acceleration.y * 0.01));
       //batch of movement checks that need to be done before drawing in movement state
@@ -38,6 +41,9 @@ class Soldier {
     } else if (animState == 0) { //!!!!!!!!!!!!!!!!!!!!! Animation logic goes here!!!!
       tX = position.x;
       tY = position.y;
+      if (type == 1){
+        animation = (2 * (10-abs((animShot/10) - 5)))-10 ;
+      }
     }
     if (type == 1) {
       //draw the body for stone soldier
@@ -51,10 +57,10 @@ class Soldier {
       ellipse(tX+6, tY-45, 8, 9);
       noStroke();
       fill(155, 155, 170);
-      rect(tX-20, tY-40-animShot, 20+tX, 0+tY-animShot);
+      rect(tX-20, tY-40-animation, 20+tX, 0+tY-animation);
       stroke(74, 74, 106);
-      arc(tX+20, tY-animShot, 40, 80, 3 * PI/2, 2 * PI);
-      arc(tX-20, tY-animShot, 40, 80, PI, 3 * PI/2);
+      arc(tX+20, tY-animation, 40, 80, 3 * PI/2, 2 * PI);
+      arc(tX-20, tY-animation, 40, 80, PI, 3 * PI/2);
       arc(tX, tY-50, 30, 20, PI, 2*PI);
     } else {
       //placeholders for other types
@@ -117,7 +123,7 @@ class Soldier {
     if (type == 2 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 60)) {
       moveMody = moveMody * -1;
     }
-    if (type == 1 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 60)) {
+    if (type == 1 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 90)) {
       moveMody = 0;
       moveModx = 0;
     }
