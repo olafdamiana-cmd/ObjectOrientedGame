@@ -52,19 +52,19 @@ class Soldier {
       //draw the body for stone soldier
       fill(180, 180, 216);
       noStroke();
-      rect(tX-30, tY+10, tX-10, tY-10);
-      rect(tX+30, tY+10, tX+10, tY-10);
+      rect(tX-30, tY+30, tX-10, tY+10);
+      rect(tX+30, tY+30, tX+10, tY+10);
       fill(252, 238, 76);
       stroke(255, 215, 67);
-      ellipse(tX-6, tY-45, 8, 9);
-      ellipse(tX+6, tY-45, 8, 9);
+      ellipse(tX-6, tY-25, 8, 9);
+      ellipse(tX+6, tY-25, 8, 9);
       noStroke();
       fill(155, 155, 170);
-      rect(tX-20, tY-40-animation, 20+tX, 0+tY-animation);
+      rect(tX-20, tY-20-animation, 20+tX, 20+tY-animation);
       stroke(74, 74, 106);
-      arc(tX+20, tY-animation, 40, 80, 3 * PI/2, 2 * PI);
-      arc(tX-20, tY-animation, 40, 80, PI, 3 * PI/2);
-      arc(tX, tY-50, 30, 20, PI, 2*PI);
+      arc(tX+20, 20+tY-animation, 40, 80, 3 * PI/2, 2 * PI);
+      arc(tX-20, 20+tY-animation, 40, 80, PI, 3 * PI/2);
+      arc(tX, tY-30, 30, 20, PI, 2*PI);
     } else if (type == 2) {
       //draw body for paper archer
       fill(250);
