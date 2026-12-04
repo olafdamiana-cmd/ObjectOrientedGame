@@ -148,9 +148,10 @@ class Soldier {
           nearestEnemy.set(enemies[i].position.x, enemies[i].position.y);
         }
       }
-      line(position.x, position.y, nearestEnemy.x, nearestEnemy.y);
+      //line(position.x, position.y, nearestEnemy.x, nearestEnemy.y); // this is for visualising pathfinding, if needed
     }
   }
+
 
   void movement() {
     if (health > 0 ) {
@@ -169,11 +170,11 @@ class Soldier {
       } else if (position.y > nearestEnemy.y) {
         moveMody = -1;
       } else {
-        if (type!= 3) {
+        if (type != 3) {
           moveMody = 0;
         }
       }
-      if (type == 2 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 60)) {
+      if (type == 2 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 90)) {
         moveMody = moveMody * -1;
       }
       if (type == 1 && (dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 90)) {
@@ -197,6 +198,12 @@ class Soldier {
         soldierAttacks.add(new PVector(position.x-50, position.y+50));
       } else if (type == 2) {
         soldierAttacks.add(new PVector(position.x+50, position.y));
+        soldierAttacks.add(new PVector(position.x+100, position.y));
+        soldierAttacks.add(new PVector(position.x+150, position.y));
+        soldierAttacks.add(new PVector(position.x+200, position.y));
+        soldierAttacks.add(new PVector(position.x+250, position.y));
+        soldierAttacks.add(new PVector(position.x+300, position.y));
+        soldierAttacks.add(new PVector(position.x+350, position.y));
       } else if (type == 3) {
         soldierAttacks.add(new PVector(position.x+50, position.y+50));
         soldierAttacks.add(new PVector(position.x-50, position.y+50));
