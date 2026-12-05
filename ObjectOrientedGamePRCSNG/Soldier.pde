@@ -21,6 +21,17 @@ class Soldier {
 
   void body() {
     if (health > 0 ) {
+      if (position.y > 650) {
+        position.y = -50;
+      } else if (position.y < -50) {
+        position.y = 650;
+      }
+      if (position.x >1050) {
+        position.x = -50;
+      } else if (position.x < -50) {
+        position.x = 1050;
+      }
+      println(health);
       rectMode(CORNERS);
       float tX = position.x;
       float tY = position.x;
@@ -49,7 +60,7 @@ class Soldier {
           animation = ((100-abs(animShot-50))/ (10/3) )-15;
         }
       }
-      println(str(tX) + ", " + str(tY));
+      //println(str(tX) + ", " + str(tY));
       if (type == 1) {
         //draw the body for stone soldier
         fill(180, 180, 216);
@@ -87,7 +98,7 @@ class Soldier {
           triangle(tX+25-animation, tY-animation/10, tX+25-animation, tY+animation/10, tX+55-animation/5, tY);
         }
       } else if (type == 3) {
-        fill(247, 25, 25);
+        fill(25, 25, 247);
         noStroke();
         ellipse(tX-10, tY-15, 20, 30);
         ellipse(tX+10, tY-15, 20, 30);

@@ -47,9 +47,10 @@ void draw() {
       animShot = 0; // animstate 1 = moving, animstate 0 = attacking
     }
   }
-  println(str(animShot) + ", " + str(animState));
+  //println(str(animShot) + ", " + str(animState));
 
   for (int i=0; i<5; i++) {
+
     soldiers[i].locateNearest();
     soldiers[i].movement();
     enemies[i].locateNearest();
