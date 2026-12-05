@@ -49,6 +49,7 @@ class Soldier {
           animation = ((100-abs(animShot-50))/ (10/3) )-15;
         }
       }
+      println(str(tX) + ", " + str(tY));
       if (type == 1) {
         //draw the body for stone soldier
         fill(180, 180, 216);

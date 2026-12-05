@@ -16,6 +16,7 @@ class Enemy {
     acceleration = new PVector(50, 50);
     type = mType;
     toggleDir = false;
+    setType(mType);
   }
 
 
