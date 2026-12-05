@@ -59,11 +59,12 @@ void draw() {
       //create attack locations for both sides !!!!!(NEEDS ENEMIES)
       soldiers[i].attack();
       enemies[i].attack();
-      // } else if (animShot > 95 && animShot < 100 && animState == 0) {
-    } else if (animShot == 100 && animState == 0) {
-      //check if either side has taken damage from any attacks this turn !!!!NEEDS ENEMIES
       soldiers[i].damage();
       enemies[i].damage();
+      // } else if (animShot > 95 && animShot < 100 && animState == 0) {
+    } else if (animShot == 100) {
+      //check if either side has taken damage from any attacks this turn !!!!NEEDS ENEMIES
+      
     }
   }
   //create the visuals of attacking
