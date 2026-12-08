@@ -155,6 +155,11 @@ class Enemy {
         //tests the distance to every enemy. if closer than previous saved position, replace it
         float distToTest = dist(position.x, position.y, soldiers[i].position.x, soldiers[i].position.y);
         float distToNearest = dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y);
+        if (type == 2) {
+          //only check the vertical distance for archers
+          distToTest = abs(position.y - soldiers[i].position.y);
+          distToNearest = abs(position.y - nearestEnemy.y);
+        }
         if (distToTest < distToNearest) {
           nearestEnemy.set(soldiers[i].position.x, soldiers[i].position.y);
         }

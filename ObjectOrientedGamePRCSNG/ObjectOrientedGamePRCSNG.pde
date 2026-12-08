@@ -95,7 +95,7 @@ void mouseReleased() {
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
     }
     placeableSoldiers = placeableSoldiers - 1;
-    if (placeableSoldiers < 0) {
+    if (placeableSoldiers <= 0) {
       startGame = true;
     }
   }
