@@ -31,7 +31,7 @@ class Soldier {
       } else if (position.x < -50) {
         position.x = 1050;
       }
-      println(health);
+      
       rectMode(CORNERS);
       float tX = position.x;
       float tY = position.x;
@@ -208,6 +208,7 @@ class Soldier {
         soldierAttacks.add(new PVector(position.x-50, position.y-50));
         soldierAttacks.add(new PVector(position.x-50, position.y));
         soldierAttacks.add(new PVector(position.x-50, position.y+50));
+        soldierAttacks.add(new PVector(position.x, position.y));
       } else if (type == 2) {
         soldierAttacks.add(new PVector(position.x+50, position.y));
         soldierAttacks.add(new PVector(position.x+100, position.y));
@@ -230,6 +231,7 @@ class Soldier {
         health = health - 1;
         if (health == 0) {
           soldierCount = soldierCount - 1;
+          position.set(10000,10000);
         }
       }
     }

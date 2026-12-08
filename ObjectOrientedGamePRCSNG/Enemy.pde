@@ -207,6 +207,7 @@ class Enemy {
         enemyAttacks.add(new PVector(position.x-50, position.y-50));
         enemyAttacks.add(new PVector(position.x-50, position.y));
         enemyAttacks.add(new PVector(position.x-50, position.y+50));
+        enemyAttacks.add(new PVector(position.x, position.y));
       } else if (type == 2) {
         enemyAttacks.add(new PVector(position.x+50, position.y));
         enemyAttacks.add(new PVector(position.x+100, position.y));
@@ -224,11 +225,12 @@ class Enemy {
     }
   }
   void damage() {
-    for (int i = 0; i < enemyAttacks.size(); i++) {
+    for (int i = 0; i < soldierAttacks.size(); i++) {
       if (position.x == soldierAttacks.get(i).x && position.y == soldierAttacks.get(i).y) {
         health = health - 1;
         if (health == 0) {
           enemyCount = enemyCount - 1;
+          position.set(10000,10000);
         }
       }
     }

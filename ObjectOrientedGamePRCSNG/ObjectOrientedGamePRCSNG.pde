@@ -50,32 +50,35 @@ void draw() {
   //println(str(animShot) + ", " + str(animState));
 
   for (int i=0; i<5; i++) {
-
+    println("soldier" + str(i) + " HP: " + str(soldiers[i].health) + " enemy" + str(i) + " HP: " + str(enemies[i].health));
     soldiers[i].locateNearest();
     soldiers[i].movement();
     enemies[i].locateNearest();
     enemies[i].movement();
     if (animShot == 95 && animState == 0) {
-      //create attack locations for both sides !!!!!(NEEDS ENEMIES)
+      //create attack locations for both sides
       soldiers[i].attack();
       enemies[i].attack();
+    } else if (animShot > 95 && animShot < 100 && animState == 0) {
+      //create the visuals of attacking
+      for (int a = 0; a < enemyAttacks.size(); a++) {
+        damageIndicator(enemyAttacks.get(a).x, enemyAttacks.get(a).y, 1);
+      }
+      for (int a = 0; a < soldierAttacks.size(); a++) {
+        damageIndicator(soldierAttacks.get(a).x, soldierAttacks.get(a).y, 0);
+      }
+    } 
+  }
+  if (animShot == 100) {
+    for (int i = 0; i < 5; i++) {
+      //check if either side has taken damage from any attacks this turn 
       soldiers[i].damage();
       enemies[i].damage();
-      // } else if (animShot > 95 && animShot < 100 && animState == 0) {
-    } else if (animShot == 100) {
-      //check if either side has taken damage from any attacks this turn !!!!NEEDS ENEMIES
-      
     }
+    //clear the attack lists
+    enemyAttacks.clear();
+    soldierAttacks.clear();
   }
-  //create the visuals of attacking
-  for (int a = 0; a < enemyAttacks.size(); a++) {
-    damageIndicator(enemyAttacks.get(a).x, enemyAttacks.get(a).y, 1);
-  }
-  for (int a = 0; a < soldierAttacks.size(); a++) {
-    damageIndicator(soldierAttacks.get(a).x, soldierAttacks.get(a).y, 0);
-  }
-  enemyAttacks.clear();
-  soldierAttacks.clear();
 }
 
 
