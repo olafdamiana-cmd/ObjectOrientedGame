@@ -3,7 +3,7 @@ Soldier[] soldiers = new Soldier[5];
 Enemy[] enemies = new Enemy[5];
 ArrayList<PVector> soldierAttacks = new ArrayList<PVector>();
 ArrayList<PVector> enemyAttacks = new ArrayList<PVector>();
-boolean startGame = false;
+int startGame = 0; // 0 is pregame, 1 is during the game, 2 is game has ended
 int placeableSoldiers = 5;
 // PVector[] soldierPos = new PVector[5];, <-- no longer needed
 int selectedSoldier = 1;
@@ -40,7 +40,18 @@ void draw() {
     }
   }
   //soldier and enemy AI, during the fight
-  if (placeableSoldiers <= 0) {
+  if (startGame == 1 || startGame == 2) {
+    if (soldierCount <= 0) {
+      startGame = 2;
+      textSize(128);
+      fill(0, 0, 0);
+      text("YOU LOSE :(", width/4, height/2 );
+    } else if (enemyCount <= 0) {
+      startGame = 2;
+      textSize(128);
+      fill(0, 0, 0);
+      text("YOU WIN :D ", width/4, height/2 );
+    }
     animShot = animShot + 1;
     if (animShot > 100) {
       animState = 1 - animState;
@@ -67,11 +78,11 @@ void draw() {
       for (int a = 0; a < soldierAttacks.size(); a++) {
         damageIndicator(soldierAttacks.get(a).x, soldierAttacks.get(a).y, 0);
       }
-    } 
+    }
   }
   if (animShot == 100) {
     for (int i = 0; i < 5; i++) {
-      //check if either side has taken damage from any attacks this turn 
+      //check if either side has taken damage from any attacks this turn
       soldiers[i].damage();
       enemies[i].damage();
     }
@@ -83,21 +94,32 @@ void draw() {
 
 
 void mousePressed() {
-  if (startGame == false) {
+  if (startGame == 0) {
     if (placeableSoldiers >= 1 ) {
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
     }
   }
 }
 void mouseReleased() {
-  if (startGame == false) {
+  if (startGame == 0) {
     if (placeableSoldiers >= 1 ) {
       soldiers[placeableSoldiers-1].position = new PVector(roundedMouseX, roundedMouseY);
     }
     placeableSoldiers = placeableSoldiers - 1;
     if (placeableSoldiers <= 0) {
-      startGame = true;
+      startGame = 1;
     }
+  } else if (startGame == 2) {
+    startGame = 0;
+    for (int i=0; i<5; i++) {
+      soldiers[i] = new Soldier(1000, 1000, selectedSoldier);
+      enemies[i] = new Enemy(50*round(((round(random((width/2), width-40))/50))), 50*round(((round(random(90, height-90))/50))), round(random(1, 3)));
+    }
+    enemyCount = 5;
+    soldierCount = 5;
+    animShot = 0;
+    animState = 0;
+    placeableSoldiers = 5;
   }
 }
 void keyPressed() {

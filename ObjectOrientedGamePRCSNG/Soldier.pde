@@ -85,6 +85,7 @@ class Soldier {
         quad(tX-10, tY+20, tX, tY-18, tX+10, tY-18, tX+20, tY+20);
         triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
         triangle(tX+8, tY+22, tX+18, tY+22, tX+12, tY+35);
+        //archers hat
         triangle(tX-2, tY-34, tX+20, tY-20, tX-5, tY-25);
         triangle(tX-10, tY-30, tX+20, tY-20, tX-10, tY-20);
         //paper archers bow
@@ -165,7 +166,7 @@ class Soldier {
           nearestEnemy.set(enemies[i].position.x, enemies[i].position.y);
         }
       }
-      if (startGame == false) {
+      if (startGame == 0) {
         stroke(0,250,0);
         line(position.x, position.y, nearestEnemy.x, nearestEnemy.y); // this is for visualising pathfinding, if needed
       }
@@ -190,7 +191,7 @@ class Soldier {
       } else if (position.y > nearestEnemy.y) {
         moveMody = -1;
       } else {
-        if (type != 3) {
+        if (type != 3 || dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 101  ) {
           moveMody = 0;
         }
       }

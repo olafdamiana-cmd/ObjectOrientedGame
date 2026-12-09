@@ -84,17 +84,18 @@ class Enemy {
         quad(tX-10, tY+20, tX, tY-18, tX+10, tY-18, tX+20, tY+20);
         triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
         triangle(tX+8, tY+22, tX+18, tY+22, tX+12, tY+35);
-        triangle(tX-2, tY-34, tX+20, tY-20, tX-5, tY-25);
-        triangle(tX-10, tY-30, tX+20, tY-20, tX-10, tY-20);
+        //archers hat
+        triangle(tX+12, tY-34, tX-10, tY-20, tX+15, tY-25);
+        triangle(tX+20, tY-30, tX-10, tY-20, tX+20, tY-20);
         //paper archers bow
-        triangle(tX+40, tY, tX+30-animation/5, tY-40, tX+25-animation/5, tY-30);
-        triangle(tX+40, tY, tX+30-animation/5, tY+40, tX+25-animation/5, tY+30);
-        line(tX+25-animation/5, tY-30, tX+25-animation, tY);
-        line(tX+25-animation/5, tY+30, tX+25-animation, tY);
+        triangle(tX-40, tY, tX-30+animation/5, tY-40, tX-25+animation/5, tY-30);
+        triangle(tX-40, tY, tX-30+animation/5, tY+40, tX-25+animation/5, tY+30);
+        line(tX-25+animation/5, tY-30, tX-25+animation, tY);
+        line(tX-25+animation/5, tY+30, tX-25+animation, tY);
         if (animShot == 100 && animState == 0) {
-          triangle(tX+60, tY-5, tX+60, tY+5, tX+110, tY);
+          triangle(tX-60, tY-5, tX-60, tY+5, tX-110, tY);
         } else {
-          triangle(tX+25-animation, tY-animation/10, tX+25-animation, tY+animation/10, tX+55-animation/5, tY);
+          triangle(tX-25+animation, tY+animation/10, tX-25+animation, tY-animation/10, tX-55+animation/5, tY);
         }
       } else if (type == 3) {
         fill(247, 25, 25);
@@ -104,8 +105,8 @@ class Enemy {
         rect(tX-10, tY-15, tX+10, tY);
         fill(245, 230, 230);
         stroke(172, 196, 198);
-        quad(tX-10, tY, tX+10, tY, tX+20-animation, tY+40, tX+15-animation, tY+40);
         quad(tX-10, tY, tX+10, tY, tX-15+animation, tY+40, tX-20+animation, tY+40);
+        quad(tX-10, tY, tX+10, tY, tX+20-animation, tY+40, tX+15-animation, tY+40);
         // if (animShot > 97 && animState == 0) {, this WOULD draw slashes around the scissors, but instead the slashes are going to be damage indicators
         //  scissorCut(tX-50,tY-50);
         //  scissorCut(tX+50,tY-50);
@@ -133,7 +134,7 @@ class Enemy {
     type = mType; //1 is rock, 2 is paper, 3 is scissors
     if (type == 1) {
       acceleration.set(50, 50);
-      health = 6;
+      health = 4;
       toggleDir = false;
     } else if (type == 2) {
       acceleration.set(0, 50);
@@ -186,7 +187,7 @@ class Enemy {
       } else if (position.y > nearestEnemy.y) {
         moveMody = -1;
       } else {
-        if (type != 3) {
+        if (type != 3 || dist(position.x, position.y, nearestEnemy.x, nearestEnemy.y) < 101) {
           moveMody = 0;
         }
       }
@@ -226,6 +227,7 @@ class Enemy {
         enemyAttacks.add(new PVector(position.x-50, position.y+50));
         enemyAttacks.add(new PVector(position.x+50, position.y-50));
         enemyAttacks.add(new PVector(position.x-50, position.y-50));
+        enemyAttacks.add(new PVector(position.x, position.y));
       }
     }
   }
