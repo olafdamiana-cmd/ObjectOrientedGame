@@ -1,4 +1,7 @@
 //code goes here. OBJECT ORIENTED GAME!!!!! WOHOOOO
+import org.gicentre.handy.*;
+HandyRenderer h;
+
 Soldier[] soldiers = new Soldier[5];
 Enemy[] enemies = new Enemy[5];
 ArrayList<PVector> soldierAttacks = new ArrayList<PVector>();
@@ -19,15 +22,20 @@ int animState = 0;
 
 void setup() {
   size(1000, 600);
-  background(230);
+  background(255);
+  h = new HandyRenderer(this);
   for (int i=0; i<5; i++) {
     soldiers[i] = new Soldier(1000, 1000, selectedSoldier);
     enemies[i] = new Enemy(50*round(((round(random((width/2), width-40))/50))), 50*round(((round(random(90, height-90))/50))), round(random(1, 3)));
+    h.setFillGap(3);
+    h.setFillWeight(2);
   }
 }
 
 void draw() {
-  background(230);
+  h.setSeed(round(animShot/20));
+  background(255);
+  drawGrid();
   //placing soldiers
   for (int i=0; i<5; i++) {
     roundedMouseX = 50*round(((mouseX+25)/50));
@@ -130,12 +138,24 @@ void keyPressed() {
 }
 void damageIndicator(float xpos, float ypos, int side) {
   if (side == 0) {
-    fill(255);
+    stroke(230,230,240);
+    fill(230);
   } else {
+    stroke(255,100,100);
     fill(255, 108, 113);
   }
-  noStroke();
-  triangle(xpos-5, ypos-10, xpos, ypos, xpos-5, ypos+5);
-  triangle(xpos, ypos, xpos-5, ypos+5, xpos+25, ypos+10);
+  
+  h.triangle(xpos-5, ypos-10, xpos, ypos, xpos-5, ypos+5);
+  h.triangle(xpos, ypos, xpos-5, ypos+5, xpos+25, ypos+10);
   stroke(0);
+}
+
+void drawGrid(){
+  stroke(230);
+  for(int i = 0; i < width/50; i++){
+    h.line(25+(50*i), 0, 25+(50*i), height);
+  }
+  for(int i = 0; i < height/50; i++){
+    h.line(0, 35+(50*i), width,  35+(50*i));
+  }
 }

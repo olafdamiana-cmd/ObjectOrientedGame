@@ -22,15 +22,15 @@ class Enemy {
 
   void body() {
     if (health > 0 ) {
-      if (position.y > 650) {
+      if (position.y > height+50) {
         position.y = -50;
       } else if (position.y < -50) {
-        position.y = 650;
+        position.y = height+50;
       }
-      if (position.x >1050) {
+      if (position.x >width+50) {
         position.x = -50;
       } else if (position.x < -50) {
-        position.x = 1050;
+        position.x = width+50;
       }
       rectMode(CORNERS);
       float tX = position.x;
@@ -64,65 +64,60 @@ class Enemy {
         //draw the body for stone soldier
         fill(190, 180, 216);
         noStroke();
-        rect(tX-30, tY+30, tX-10, tY+10);
-        rect(tX+30, tY+30, tX+10, tY+10);
+        h.rect(tX-30, tY+30, tX-10, tY+10);
+        h.rect(tX+30, tY+30, tX+10, tY+10);
         fill(252, 238, 76);
         stroke(255, 215, 67);
-        ellipse(tX-6, tY-25, 8, 9);
-        ellipse(tX+6, tY-25, 8, 9);
+        h.ellipse(tX-6, tY-25, 8, 9);
+        h.ellipse(tX+6, tY-25, 8, 9);
         noStroke();
         fill(220, 155, 170);
-        rect(tX-20, tY-20-animation, 20+tX, 20+tY-animation);
+        h.rect(tX-20, tY-20-animation, 20+tX, 20+tY-animation);
         stroke(74, 74, 106);
-        arc(tX+20, 20+tY-animation, 40, 80, 3 * PI/2, 2 * PI);
-        arc(tX-20, 20+tY-animation, 40, 80, PI, 3 * PI/2);
-        arc(tX, tY-30, 30, 20, PI, 2*PI);
+        h.arc(tX+20, 20+tY-animation, 40, 80, 3 * PI/2, 2 * PI);
+       h.arc(tX-20, 20+tY-animation, 40, 80, PI, 3 * PI/2);
+        h.arc(tX, tY-30, 30, 20, PI, 2*PI);
       } else if (type == 2) {
         //draw body for paper archer
         fill(250, 230, 230);
         stroke(0);
-        quad(tX-10, tY+20, tX, tY-18, tX+10, tY-18, tX+20, tY+20);
-        triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
-        triangle(tX+8, tY+22, tX+18, tY+22, tX+12, tY+35);
+        h.quad(tX-10, tY+20, tX, tY-18, tX+10, tY-18, tX+20, tY+20);
+        h.triangle(tX-8, tY+22, tX+2, tY+22, tX-4, tY+35);
+        h.triangle(tX+8, tY+22, tX+18, tY+22, tX+12, tY+35);
         //archers hat
-        triangle(tX+12, tY-34, tX-10, tY-20, tX+15, tY-25);
-        triangle(tX+20, tY-30, tX-10, tY-20, tX+20, tY-20);
+        h.triangle(tX+12, tY-34, tX-10, tY-20, tX+15, tY-25);
+        h.triangle(tX+20, tY-30, tX-10, tY-20, tX+20, tY-20);
         //paper archers bow
-        triangle(tX-40, tY, tX-30+animation/5, tY-40, tX-25+animation/5, tY-30);
-        triangle(tX-40, tY, tX-30+animation/5, tY+40, tX-25+animation/5, tY+30);
-        line(tX-25+animation/5, tY-30, tX-25+animation, tY);
-        line(tX-25+animation/5, tY+30, tX-25+animation, tY);
+        h.triangle(tX-40, tY, tX-30+animation/5, tY-40, tX-25+animation/5, tY-30);
+        h.triangle(tX-40, tY, tX-30+animation/5, tY+40, tX-25+animation/5, tY+30);
+        h.line(tX-25+animation/5, tY-30, tX-25+animation, tY);
+        h.line(tX-25+animation/5, tY+30, tX-25+animation, tY);
         if (animShot == 100 && animState == 0) {
-          triangle(tX-60, tY-5, tX-60, tY+5, tX-110, tY);
+          h.triangle(tX-60, tY-5, tX-60, tY+5, tX-110, tY);
         } else {
-          triangle(tX-25+animation, tY+animation/10, tX-25+animation, tY-animation/10, tX-55+animation/5, tY);
+          h.triangle(tX-25+animation, tY+animation/10, tX-25+animation, tY-animation/10, tX-55+animation/5, tY);
         }
       } else if (type == 3) {
         fill(247, 25, 25);
         noStroke();
-        ellipse(tX-10, tY-15, 20, 30);
-        ellipse(tX+10, tY-15, 20, 30);
-        rect(tX-10, tY-15, tX+10, tY);
+        h.ellipse(tX-10, tY-15, 20, 30);
+        h.ellipse(tX+10, tY-15, 20, 30);
+        h.rect(tX-10, tY-15, tX+10, tY);
         fill(245, 230, 230);
         stroke(172, 196, 198);
-        quad(tX-10, tY, tX+10, tY, tX-15+animation, tY+40, tX-20+animation, tY+40);
-        quad(tX-10, tY, tX+10, tY, tX+20-animation, tY+40, tX+15-animation, tY+40);
-        // if (animShot > 97 && animState == 0) {, this WOULD draw slashes around the scissors, but instead the slashes are going to be damage indicators
-        //  scissorCut(tX-50,tY-50);
-        //  scissorCut(tX+50,tY-50);
-        //  scissorCut(tX-50,tY+50);
-        //   scissorCut(tX+50,tY+50);
-        //}
+        h.quad(tX-10, tY, tX+10, tY, tX-15+animation, tY+40, tX-20+animation, tY+40);
+        h.quad(tX-10, tY, tX+10, tY, tX+20-animation, tY+40, tX+15-animation, tY+40);
+
         fill(252, 238, 76);
         stroke(255, 215, 67);
-        quad(tX-15, tY-15, tX-5, tY-10, tX-5, tY-5, tX-15, tY-10);
-        quad(tX+15, tY-15, tX+5, tY-10, tX+5, tY-5, tX+15, tY-10);
+        h.quad(tX-15, tY-15, tX-5, tY-10, tX-5, tY-5, tX-15, tY-10);
+        h.quad(tX+15, tY-15, tX+5, tY-10, tX+5, tY-5, tX+15, tY-10);
         stroke(0);
       } else {
         //placeholders in case somehow a 4th type is made(?)
         noStroke();
         fill(type * 50, 250 - type*50, 200);
-        ellipse(tX, tY, 50, 50);
+        h.ellipse(tX, tY, 50, 50);
       }
     }
   }
