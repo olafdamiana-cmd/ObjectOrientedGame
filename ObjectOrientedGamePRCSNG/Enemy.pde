@@ -215,13 +215,13 @@ class Enemy {
         enemyAttacks.add(new PVector(position.x-50, position.y+50));
         enemyAttacks.add(new PVector(position.x, position.y));
       } else if (type == 2) {
-        enemyAttacks.add(new PVector(position.x+50, position.y));
-        enemyAttacks.add(new PVector(position.x+100, position.y));
-        enemyAttacks.add(new PVector(position.x+150, position.y));
-        enemyAttacks.add(new PVector(position.x+200, position.y));
-        enemyAttacks.add(new PVector(position.x+250, position.y));
-        enemyAttacks.add(new PVector(position.x+300, position.y));
-        enemyAttacks.add(new PVector(position.x+350, position.y));
+        enemyAttacks.add(new PVector(position.x-50, position.y));
+        enemyAttacks.add(new PVector(position.x-100, position.y));
+        enemyAttacks.add(new PVector(position.x-150, position.y));
+        enemyAttacks.add(new PVector(position.x-200, position.y));
+        enemyAttacks.add(new PVector(position.x-250, position.y));
+        enemyAttacks.add(new PVector(position.x-300, position.y));
+        enemyAttacks.add(new PVector(position.x-350, position.y));
       } else if (type == 3) {
         enemyAttacks.add(new PVector(position.x+50, position.y+50));
         enemyAttacks.add(new PVector(position.x-50, position.y+50));
